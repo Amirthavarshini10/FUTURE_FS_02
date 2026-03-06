@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CRM Lead Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background-color: #f2f2f2; }
+    input, select, button { padding: 5px; margin: 2px; }
+    .form-row { margin-bottom: 10px; }
+    .delete-btn { background-color: red; color: white; border: none; padding: 5px 10px; cursor: pointer; }
+    .delete-btn:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <h1>CRM Lead Manager</h1>
+
+  <!-- Add New Lead -->
+  <h2>Add New Lead</h2>
+  <form id="leadForm">
+    <div class="form-row">
+      <input type="text" id="name" placeholder="Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+    </div>
+    <div class="form-row">
+      <input type="text" id="source" placeholder="Source" value="Website Form">
+      <input type="text" id="notes" placeholder="Notes">
+    </div>
+    <button type="submit">Add Lead</button>
+  </form>
+
+  <!-- Filter by Status -->
+  <h2>Filter Leads</h2>
+  <select id="statusFilter">
+    <option value="all">All</option>
+    <option value="new">New</option>
+    <option value="contacted">Contacted</option>
+    <option value="converted">Converted</option>
+  </select>
+
+  <!-- Leads Table -->
+  <h2>Leads List</h2>
+  <table id="leadsTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Source</th>
+        <th>Status</th>
+        <th>Notes</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="leads"></tbody>
+  </table>
+
+  <script src="main.js"></script>
+</body>
+</html>
